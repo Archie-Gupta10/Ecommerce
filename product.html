@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> ALL PRODUCTS - RedStore </title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="navbar-wrapper">
+    <div class="container">
+         <div class="navbar">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo.png" width="125px"></a>
+            </div>
+            <nav>
+                        <ul id="MenuItems">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="product.html">Products</a></li>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Contact</a></li>
+                            <li><a href="account.html">Account</a></li>
+                        </ul>
+                    </nav>
+                    <a href="cart.html"><img src="images/cart.png" width="30px" height="30px"></a>
+                     <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
+               </div>
+    </div>
+</div>
+
+<div class="small-container">
+    <div class="row row-2">
+        <h2>All Products</h2>
+        <select id="sortSelect" onchange="sortProducts()">
+            <option value="default">Default Sorting</option>
+            <option value="price-asc">Sort by Price: Low to High</option>
+            <option value="price-desc">Sort by Price: High to Low</option>
+            <option value="rating">Sort by Rating</option>
+        </select>
+    </div>
+  
+    <div class="product-layout">
+        <!-- Sidebar Filter -->
+        <aside class="sidebar-filter">
+            <div class="filter-section">
+                <h3>Categories</h3>
+                <ul>
+                    <li><label><input type="checkbox" name="category" value="apparel"> Apparel</label></li>
+                    <li><label><input type="checkbox" name="category" value="shoes"> Shoes</label></li>
+                    <li><label><input type="checkbox" name="category" value="accessories"> Accessories</label></li>
+                </ul>
+            </div>
+            
+            <div class="filter-section">
+                <h3>Price Range</h3>
+                <div class="price-input">
+                    <input type="number" class="price-min" value="0" min="0" max="200">
+                    <span>to</span>
+                    <input type="number" class="price-max" value="200" min="0" max="200">
+                </div>
+                <input type="range" class="price-slider" min="0" max="200" value="200" step="5">
+            </div>
+
+            <div class="filter-section">
+                <h3>Brand</h3>
+                <ul>
+                    <li><label><input type="checkbox" name="brand" value="hrx"> HRX</label></li>
+                    <li><label><input type="checkbox" name="brand" value="nike"> Nike</label></li>
+                    <li><label><input type="checkbox" name="brand" value="puma"> Puma</label></li>
+                    <li><label><input type="checkbox" name="brand" value="adidas"> Adidas</label></li>
+                </ul>
+            </div>
+
+            <div class="filter-section">
+                <h3>Rating</h3>
+                <ul>
+                    <li><label><input type="radio" name="rating" value="4"> 4★ & above</label></li>
+                    <li><label><input type="radio" name="rating" value="3"> 3★ & above</label></li>
+                    <li><label><input type="radio" name="rating" value="all" checked> Show All</label></li>
+                </ul>
+            </div>
+
+            <button class="btn btn-filter" onclick="applyFilters()">Apply Filters</button>
+        </aside>
+
+        <!-- Products Display -->
+        <div class="products-grid">
+            <div class="row">
+                <!-- Product 1 -->
+                <div class="col-4" data-index="1" data-category="apparel" data-price="50" data-brand="hrx" data-rating="4">
+                    <a href="product-details.html"><img src="images/product-1.jpg"></a>
+                    <a href="product-details.html"><h4>HRX Men's Active T-Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <p>$50.00</p>
+                </div>
+                <!-- Product 2 -->
+                <div class="col-4" data-index="2" data-category="shoes" data-price="80" data-brand="nike" data-rating="4.5">
+                    <a href="product-details.html"><img src="images/product-2.jpg"></a>
+                    <a href="product-details.html"><h4>Nike Zoom Running Shoes</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <p>$80.00</p>
+                </div>
+                <!-- Product 3 -->
+                <div class="col-4" data-index="3" data-category="apparel" data-price="55" data-brand="puma" data-rating="4.5">
+                    <a href="product-details.html"><img src="images/product-3.jpg"></a>
+                    <a href="product-details.html"><h4>Puma Classic Joggers</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <p>$55.00</p>
+                </div>
+                <!-- Product 4 -->
+                <div class="col-4" data-index="4" data-category="apparel" data-price="48" data-brand="adidas" data-rating="4">
+                    <a href="product-details.html"><img src="images/product-4.jpg"></a>
+                    <a href="product-details.html"><h4>Adidas Striped Polo Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <p>$48.00</p>
+                </div>
+                <!-- Product 5 -->
+                <div class="col-4" data-index="5" data-category="shoes" data-price="95" data-brand="puma" data-rating="4">
+                    <a href="product-details.html"><img src="images/product-5.jpg"></a>
+                    <a href="product-details.html"><h4>Puma High-Top Basketball Shoes</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <p>$95.00</p>
+                </div>
+                <!-- Product 6 -->
+                <div class="col-4" data-index="6" data-category="apparel" data-price="35" data-brand="hrx" data-rating="4.5">
+                    <a href="product-details.html"><img src="images/product-6.jpg"></a>
+                    <a href="product-details.html"><h4>HRX Printed Casual T-Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <p>$35.00</p>
+                </div>
+                <!-- Product 7 -->
+                <div class="col-4" data-index="7" data-category="accessories" data-price="15" data-brand="adidas" data-rating="4.5">
+                    <a href="product-details.html"><img src="images/product-7.jpg"></a>
+                    <a href="product-details.html"><h4>Adidas Performance Socks (3-Pack)</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <p>$15.00</p>
+                </div>
+                <!-- Product 8 -->
+                <div class="col-4" data-index="8" data-category="accessories" data-price="120" data-brand="nike" data-rating="4">
+                    <a href="product-details.html"><img src="images/product-8.jpg"></a>
+                    <a href="product-details.html"><h4>Fossil Minimalist Leather Watch</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <p>$120.00</p>
+                </div>
+                <!-- Product 9 -->
+                <div class="col-4" data-index="9" data-category="accessories" data-price="110" data-brand="hrx" data-rating="4">
+                    <a href="product-details.html"><img src="images/product-9.jpg"></a>
+                    <a href="product-details.html"><h4>Casio Sport Chronograph Watch</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <p>$110.00</p>
+                </div>
+                <!-- Product 10 -->
+                <div class="col-4" data-index="10" data-category="shoes" data-price="130" data-brand="nike" data-rating="4.5">
+                    <a href="product-details.html"><img src="images/product-10.jpg"></a>
+                    <a href="product-details.html"><h4>Nike Air Max Sneakers</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <p>$130.00</p>
+                </div>
+                <!-- Product 11 -->
+                <div class="col-4" data-index="11" data-category="shoes" data-price="65" data-brand="adidas" data-rating="4.5">
+                    <a href="product-details.html"><img src="images/product-11.jpg"></a>
+                    <a href="product-details.html"><h4>Adidas Casual Slip-On Sneakers</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <p>$65.00</p>
+                </div>
+                <!-- Product 12 -->
+                <div class="col-4" data-index="12" data-category="apparel" data-price="70" data-brand="nike" data-rating="4">
+                    <a href="product-details.html"><img src="images/product-12.jpg"></a>
+                    <a href="product-details.html"><h4>Nike Slim Fit Athletic Pants</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <p>$70.00</p>
+                </div>
+            </div>
+            
+            <div class="page-btn">
+                <span>1</span>
+                <span>2</span>
+                <span>3</span>
+                <span>4</span>
+                <span>&#8594;</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+   
+    <!---------footer---------->
+
+<div class="footer">
+    <div class="container">
+        <div class="row">
+
+            <div class="footer-col-1">
+                <h3>Download Our App</h3>
+                <p>Download App for Android and iOS mobile phone.</p>
+                <div class="app-logo">
+                    <img src="images/play-store.png">
+                    <img src="images/app-store.png">
+                </div>
+            </div>
+        
+
+            <div class="footer-col-2">
+                <img src="images/logo-white.png" alt="Logo">
+                <p>
+                    Our Purpose Is To Sustainably Make the Pleasure and
+                    Benefits of Sports Accessible to the Many.
+                </p>
+            </div>
+
+            <div class="footer-col-3">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li>Coupons</li>
+                    <li>Blog Post</li>
+                    <li>Return Policy</li>
+                    <li>Join Affiliate</li>
+                </ul>
+            </div>
+
+            <div class="footer-col-4">
+                <h3>Follow Us</h3>
+                <ul>
+                    <li>Facebook</li>
+                    <li>Twitter</li>
+                    <li>Instagram</li>
+                    <li>YouTube</li>
+                </ul>
+            </div>
+
+        </div>
+        <hr>
+        <p class="copyright">Copyright 2026 - RedStore</p>
+    </div>
+</div>
+<!-- External JS script -->
+<script src="main.js"></script>
+</body>
+</html>
