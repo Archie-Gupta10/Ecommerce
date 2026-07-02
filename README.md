@@ -1,4 +1,5 @@
 # RedStore Ecommerce Website
+<img width="1920" height="1080" alt="973shots_so" src="https://github.com/user-attachments/assets/8b6ccb37-2654-4547-8a73-7638550dd25d" />
 
 RedStore is a modern, responsive ecommerce storefront design built using standard web technologies. The project features clean layouts, fluid page transitions, interactive client-side functionality, and a premium visual aesthetic.
 
